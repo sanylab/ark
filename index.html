@@ -4,314 +4,117 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ragnarok: Farmen, Meilensteine, Dinos</title>
-<style>
-:root{color-scheme:dark;--bg:#14191a;--pan:#1c2324;--hi:#263031;--ink:#ece7da;--mut:#a3ada9;--line:#344041;--gold:#e6b84a;--sea:#7fd0c7}
-*{box-sizing:border-box}
-html{scroll-padding-top:4rem}
-body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Segoe UI",system-ui,sans-serif}
-h1,h2,h3,nav{font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif}
-h1{font-size:1.7rem;line-height:1.15;margin:1.6rem 0 .3rem}
-h2{font-size:1.2rem;line-height:1.2;margin:2rem 0 .5rem;color:var(--gold)}
-h3{font-size:1.05rem;margin:0 0 .2rem}
-p,li{max-width:70ch}p{margin:.4rem 0}ul,ol{margin:.4rem 0;padding-left:1.2rem}
-a{color:var(--sea)}
-.mut{color:var(--mut)}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 1rem}
-nav a{color:var(--mut);text-decoration:none;padding:.9rem .9rem .7rem;white-space:nowrap;border-bottom:3px solid transparent}
-nav a[aria-current]{color:var(--ink);border-color:var(--gold)}
-main{padding:0 1.2rem 4rem;max-width:70rem;margin:auto}
-main>section{display:none}main>section.on{display:block}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.m{background:none;border:0;padding:.15rem 0;color:var(--sea);text-align:left;text-decoration:underline;text-decoration-color:#7fd0c766;text-underline-offset:.2em}
-.m:hover{text-decoration-color:currentColor}
-.m.sel{color:var(--gold)}
-.box{background:var(--pan);border-radius:8px;padding:.9rem 1.1rem;margin:1rem 0}
-.box>:first-child{margin-top:0}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%}
-th,td{text-align:left;vertical-align:top;padding:.45rem .8rem .45rem 0;border-bottom:1px solid var(--line)}
-th{color:var(--mut);font-weight:600;font-size:.88rem}
-.n{white-space:nowrap;font-variant-numeric:tabular-nums}
-.res{display:grid;grid-template-columns:11rem 1fr;gap:.2rem 1.2rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
-.res .m{font-weight:600;font-size:1.05rem}
-.res small{display:block;color:var(--mut)}
-.res .m+small{margin-top:-.1rem}
-.who{display:flex;flex-wrap:wrap;gap:.1rem 1rem}
-.pow{display:inline-flex;gap:2px;vertical-align:middle}
-.pow i{width:7px;height:13px;background:var(--line)}.pow i.f{background:var(--gold)}
-.paid{color:var(--bg);background:var(--mut);border-radius:3px;font-size:.75rem;padding:0 .35rem;white-space:nowrap}
-input[type=search]{font:inherit;color:inherit;background:var(--pan);border:1px solid var(--line);border-radius:6px;padding:.5rem .7rem;width:min(100%,22rem)}
-.step{display:grid;grid-template-columns:1.6rem 1fr;gap:.2rem .7rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
-.step input{width:1.25rem;height:1.25rem;margin:.15rem 0 0;accent-color:var(--gold)}
-.step:has(input:checked) h3{color:var(--mut);text-decoration:line-through}
-.step:has(input:checked) div>:not(h3){display:none}
-.lv{color:var(--gold);font-weight:600}
-#map{position:fixed;inset:0;z-index:10;background:var(--pan);display:none;flex-direction:column}
-#map.open{display:flex}
-#map header{display:flex;justify-content:space-between;align-items:start;gap:1rem;padding:.7rem 1rem .3rem}
-#map h2{margin:0}
-#map .x{background:var(--hi);border:0;border-radius:6px;padding:.4rem .8rem}
-#spots{padding:0 1rem .6rem;max-height:34vh;overflow:auto;flex:none}
-#spots td,#spots th{padding-block:.25rem}
-#map iframe{flex:1;min-height:0;width:100%;border:0;background:#0b1014}
-#laedt{margin:0;padding:.2rem 1rem .5rem}
-#map footer{padding:.35rem 1rem;font-size:.85rem;color:var(--mut)}
-@media(min-width:1150px){
- body{display:grid;grid-template-columns:minmax(0,1fr) minmax(26rem,44vw);align-items:start}
- nav{grid-column:1/-1}
- main{margin:0}
- #map{display:flex;position:sticky;top:3.4rem;inset-inline:auto;height:calc(100vh - 3.4rem);z-index:1}
- #map .x{display:none}
-}
-@media(max-width:640px){
- nav{padding:0 .3rem}nav a{padding-inline:.5rem;font-size:.92rem}
- .res{grid-template-columns:1fr}
- #dinoliste table,#dinoliste tbody,#dinoliste tr,#dinoliste td{display:block}
- #dinoliste thead{display:none}
- #dinoliste tr{border-bottom:1px solid var(--line);padding:.6rem 0}
- #dinoliste td{border:0;padding:.05rem 0}
- #dinoliste td[data-l]::before{content:attr(data-l) ": ";color:var(--mut)}
-}
-</style>
+<meta name="theme-color" content="#06181f">
+<link rel="icon" href="img/dinos/argentavis.png">
+<link rel="stylesheet" href="stil.css">
 </head>
 <body>
-<nav aria-label="Bereiche">
-<a href="#farmen">Farmen</a><a href="#meilensteine">Meilensteine</a><a href="#bosse">Bosse</a><a href="#dinos">Alle Dinos</a><a href="#wissen">Wissen</a>
-</nav>
+<!-- Macht die 256er-Zeichnungen auch riesig gezeigt wieder scharf: weiche Kanten werden hart -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tinte"><feComponentTransfer><feFuncA type="linear" slope="3.5" intercept="-1.25"/></feComponentTransfer></filter></svg>
+<nav aria-label="Bereiche"><a href="#farmen">Farmen</a><a href="#meilensteine">Meilensteine</a><a href="#bosse">Bosse</a><a href="#dinos">Dinos</a><a href="#wissen">Wissen</a></nav>
 <main>
 
 <section id="farmen">
-<h1>Wer farmt was?</h1>
-<p>Klick auf eine Ressource oder einen Dino, dann siehst du die Fundorte auf der Karte und die Koordinaten. Der beste Dino steht jeweils vorn.</p>
-<div class="box">
-<h3>So farmt ihr zu zweit am schnellsten</h3>
-<ol>
-<li>Farm-Dino in den Dino Ball (Mod Dino Depot) und mit dem Argentavis hinfliegen.</li>
-<li>Ball werfen. Einer reitet den Farm-Dino und baut ab, der andere passt auf.</li>
-<li>Material in den <strong>Argentavis</strong> packen, der macht viele Rohstoffe leichter.</li>
-<li>Farm-Dino vor dem Einfangen leeren. Je nach Einstellung landet sein Inventar sonst bei dir und du bist überladen.</li>
-<li>Der Argentavis-Sattel ist eine Werkbank: Vieles könnt ihr direkt vor Ort herstellen.</li>
-</ol>
-<p class="mut">Noch kein Argentavis? Der Pteranodon reicht zum Hinfliegen, der Farm-Dino passt ja in den Ball. Dann mehrmals fliegen.</p>
+<div class="farm">
+<div class="wahl"><h1>Was braucht ihr?</h1><div id="woerter"></div></div>
+<div class="buehne" id="buehne" aria-live="polite"></div>
 </div>
-<div id="ressourcen"></div>
+<div class="ablauf rand">
+<img class="kopfbild gross" src="img/dinos/argentavis.png" alt="">
+<div>
+<h2>Farmen zu zweit</h2>
+<ol>
+<li>Farm-Dino in den Dino Ball, mit dem Argentavis hinfliegen.</li>
+<li>Ball werfen. Einer baut ab, der andere passt auf.</li>
+<li>Material in den Argentavis packen, er macht vieles leichter.</li>
+<li>Farm-Dino leeren und wieder einfangen. Volle Taschen landen sonst je nach Einstellung bei dir.</li>
+</ol>
+<p>Der Argentavis-Sattel ist zugleich Werkbank, vieles stellt ihr direkt vor Ort her. Noch kein Argentavis? Der Pteranodon reicht zum Hinfliegen, dann eben mehrmals.</p>
+</div>
+</div>
 </section>
 
 <section id="meilensteine">
-<h1>Was ihr wirklich braucht</h1>
-<p>In dieser Reihenfolge. Häkchen speichert nur dein Browser.</p>
-<div id="schritte"></div>
-<h2>Wo bauen?</h2>
-<div class="scroll"><table>
-<thead><tr><th>Basis</th><th>Koordinaten</th><th>Warum</th></tr></thead><tbody id="basen"></tbody></table></div>
-<p class="mut">Außenposten klein halten: 3 × 3 Fundamente, Bett, Schrank, Schmelzofen. Betten sind eure Schnellreise.</p>
-<div class="box">
-<h3>Kumpel aufholen lassen</h3>
-<p>Er stellt Steinfundamente her, du bist über 100 m weg. Ihr habt etwa 123 XP pro Stück gemessen: <strong>72 Fundamente</strong> bringen ihn von Level 35 auf 55 (5.760 Stein, 2.880 Holz, 2.160 Stroh).</p>
+<div class="jetzt rand">
+<h1>Als Nächstes</h1>
+<div class="level"><label>Dein Level<input id="du" type="number" min="1" max="200" inputmode="numeric"></label><label>Level Kumpel<input id="kumpel" type="number" min="1" max="200" inputmode="numeric"></label></div>
+<div class="naechste" id="naechste"></div>
 </div>
+<div class="rand"><h2>Der ganze Weg</h2><p>Hak ab, was ihr habt. Das merkt sich nur dein Browser.</p><div id="weg"></div>
+<p>Kumpel aufholen lassen: Er stellt Steinfundamente her, du bist über 100 m weg. Bei den von euch gemessenen 123 XP pro Stück bringen ihn <strong>72 Fundamente</strong> von Level 35 auf 55 (5.760 Stein, 2.880 Holz, 2.160 Stroh).</p></div>
+<div class="basen rand"><h2>Wo bauen?</h2><ol id="basen"></ol><p>Außenposten klein halten: 3 × 3 Fundamente, Bett, Schrank, Schmelzofen. Betten sind eure Schnellreise.</p></div>
 </section>
 
 <section id="bosse">
-<h1>Bosse: wann und wie lohnend?</h1>
-<p>Alles optional. Bis Level 80 bringt euch Ausrüstung und Zucht mehr.</p>
-<div class="scroll"><table>
-<thead><tr><th>Gegner</th><th>Ab wann</th><th>Lohnt sich?</th><th>Was ihr bekommt</th></tr></thead>
-<tbody>
-<tr><td><button class="m" data-c="Alpha Raptor|Alpha Carnotaurus|Alpha Rex">Alpha-Dinos</button></td><td>Raptor ab etwa 50, Carno ab 60, Rex ab 75 mit starken Dinos</td><td><strong>Ja, immer mitnehmen</strong></td><td>Sehr viel XP für beide, gute Beute</td></tr>
-<tr><td>Lava Elemental<br><span class="mut n">Jungle Dungeon, 18.2, 28.4</span></td><td>Etwa 65 bis 75, Flak und Baryonyx</td><td><strong>Ja</strong>, erste echte Höhle nah an Viking Bay. Der Boss darin ist freiwillig.</td><td>Beutekiste ab Level 55 mit Rüstung, Sätteln, Waffen. Dazu Artifact of the Hunter</td></tr>
-<tr><td>Iceworm Queen<br><span class="mut n">Ice Dungeon, 31.3, 33.7</span></td><td>Etwa 80 bis 90</td><td><strong>Mittel.</strong> Schwer und eiskalt, aber das Artefakt braucht ihr später sowieso.</td><td>Beutekiste, Trophäe, in derselben Höhle Artifact of the Pack</td></tr>
-<tr><td>Life's Labyrinth<br><span class="mut n">51.6, 77.7</span></td><td>Etwa 85, einen ganzen Abend einplanen</td><td><strong>Einmal ja</strong>, macht zu zweit Spaß: Rätsel, Fallen, fünf Gegnerwellen</td><td>Vier Artefakte auf einmal</td></tr>
-<tr><td>Nunatak Gamma</td><td>Erlaubt ab 70, sinnvoll ab 85 bis 95</td><td><strong>Ja, als Endziel.</strong> Er schaltet Tek frei.</td><td>Element, Tek-Engramme, Trophäe</td></tr>
-<tr><td>Nunatak Beta</td><td>Erlaubt ab 80, sinnvoll ab 95</td><td><strong>Nur wenn ihr Tek wollt.</strong></td><td>Mehr Element, weitere Tek-Engramme</td></tr>
-<tr><td>Nunatak Alpha</td><td>Erlaubt ab 90, sinnvoll ab 100</td><td><strong>Zu zweit eher nicht.</strong> Sehr viel Zucht nötig.</td><td>Meistes Element, letzte Tek-Engramme</td></tr>
-</tbody></table></div>
+<div class="nunatak"><div>
+<h1>Nunatak</h1>
+<p>Der Eis-Wyvern ist euer Endziel. Er schaltet Tek frei und kostet bei jedem Versuch <a href="#artefakte">alle 10 Artefakte</a>.</p>
+<dl class="urteil">
+<dt class="ja">Gamma</dt><dd><strong>Ja.</strong> Erlaubt ab Level 70, sinnvoll ab 85 bis 95.</dd>
+<dt class="mittel">Beta</dt><dd><strong>Nur für mehr Tek.</strong> Erlaubt ab 80, sinnvoll ab 95.</dd>
+<dt class="nein">Alpha</dt><dd><strong>Zu zweit eher nicht.</strong> Erlaubt ab 90, sinnvoll ab 100 mit sehr viel Zucht.</dd>
+</dl></div></div>
+<div id="bossliste"></div>
+<div class="rand">
 <h2>Nunatak vorbereiten</h2>
-<p>Ein riesiger Eis-Wyvern. Er ersetzt in Ascended den alten Kampf gegen Drache und Mantikor.</p>
 <ul>
-<li>20 Dinos dürfen mit, <strong>keine Flugdinos</strong>.</li>
-<li>Team: 18 gezüchtete <button class="m" data-c="Rex">Rex</button>, 1 <button class="m" data-c="Yutyrannus">Yutyrannus</button>, 1 <button class="m" data-c="Daeodon">Daeodon</button>.</li>
+<li>20 Dinos dürfen mit, keine Flugdinos.</li>
+<li>Euer Team: 18 gezüchtete <button class="name" data-dino="Rex">Rex</button>, 1 <button class="name" data-dino="Yutyrannus">Yutyrannus</button>, 1 <button class="name" data-dino="Daeodon">Daeodon</button>.</li>
 <li>Wartet, bis er landet, und greift erst dann an. Eiswürmer stören dabei.</li>
-<li>Jeder Versuch kostet <a href="#artefakte">alle 10 Artefakte</a>.</li>
 </ul>
-<div class="scroll"><table>
-<thead><tr><th>Zusätzlich für Beta und Alpha</th><th>Beta</th><th>Alpha</th><th>Von</th></tr></thead><tbody id="tribut"></tbody></table></div>
+<h3>Zusätzlich für Beta und Alpha</h3>
+<div class="scroll"><table><thead><tr><th>Trophäe</th><th>Beta</th><th>Alpha</th><th>Von</th></tr></thead><tbody id="tribut"></tbody></table></div>
+</div>
 </section>
 
 <section id="dinos">
-<h1>Alle 154 Dinos auf Ragnarok</h1>
-<p>Nach Nutzen gruppiert, das Stärkste zuerst. Namen und Sättel stehen auf Englisch. Klick auf den Namen zeigt die Karte.</p>
-<p><input type="search" id="suche" placeholder="Dino, Sattel oder Nutzen suchen" aria-label="Dinos durchsuchen"></p>
-<p class="mut" id="treffer" role="status"></p>
-<div id="dinoliste"></div>
-<p class="mut">Die Stärke ist meine Einschätzung für euch zwei ohne PvP. „DLC“ heißt: Zähmen braucht ein kostenpflichtiges Paket.</p>
+<div class="rand"><h1>154 Dinos</h1><p>Je größer der Kopf, desto nützlicher für euch. Die Farbe zeigt, wofür.</p>
+<div class="suche"><input type="search" id="suche" placeholder="Name, Sattel oder Nutzen" aria-label="Dinos durchsuchen"><p id="treffer" role="status"></p></div></div>
+<div id="wand"></div>
 </section>
 
 <section id="wissen">
-<h1>Wissen, kurz erklärt</h1>
-<h2 id="artefakte">Artefakte</h2>
-<p>Artefakte sind Gegenstände am Ende schwerer Höhlen. Ihr braucht sie nur als Eintritt für den Boss. Alle 10 zusammen, bei jedem Versuch neu. Die gelben Rauten auf der Karte zeigen, wo sie liegen.</p>
-<p><button class="m" data-r="" data-t="Artefakte">Artefakte auf der Karte zeigen</button></p>
+<div class="rand"><h1>Kurz erklärt</h1><br>
+<details id="artefakte" open><summary>Artefakte</summary><div>
+<p>Sie liegen am Ende schwerer Höhlen und sind der Eintritt für den Boss: alle 10 zusammen, bei jedem Versuch neu.</p>
+<p><button class="knopf" data-artefakte>Auf der Karte zeigen</button></p>
 <div class="scroll"><table><thead><tr><th>Artefakt</th><th>Höhle</th><th>Eingang</th><th>Schwierigkeit</th></tr></thead><tbody>
-<tr><td>Hunter</td><td>Jungle Dungeon</td><td class="n">18.2, 28.4</td><td>mittel</td></tr>
-<tr><td>Cunning, Immune</td><td>Carnivorous Caverns</td><td class="n">17.7, 42.4</td><td>mittel, dunkel, Sumpfgas</td></tr>
-<tr><td>Pack</td><td>Ice Dungeon</td><td class="n">31.3, 33.7</td><td>schwer, sehr kalt</td></tr>
-<tr><td>Strong</td><td>Wyvern-Höhle</td><td class="n">69.1, 42.2</td><td>schwer, voller Wyvern</td></tr>
-<tr><td>Skylord, Clever, Massive, Devious</td><td>Life's Labyrinth</td><td class="n">51.6, 77.7</td><td>lang, ohne Reittier</td></tr>
-<tr><td>Devourer</td><td>Sunken Ships</td><td class="n">47.1, 2.5</td><td>schwer, Tiefsee</td></tr>
-</tbody></table></div>
-<h2>Dino Balls (Mod Dino Depot)</h2>
-<p>Ihr fangt einen eigenen Dino in einen Ball, tragt ihn mit und werft ihn wieder aus. Kurz nach einem Treffer geht das Einfangen eventuell nicht. Das Depot Terminal lagert Bälle und kann Eier ausbrüten und Babys einsammeln. <strong>Nicht den Mod entfernen:</strong> Dinos in Bällen wären weg.</p>
-<h2>Zähmen</h2>
-<ul>
+<tr><td>Hunter</td><td>Jungle Dungeon</td><td class="zahl">18.2, 28.4</td><td>mittel</td></tr>
+<tr><td>Cunning, Immune</td><td>Carnivorous Caverns</td><td class="zahl">17.7, 42.4</td><td>mittel, dunkel, Sumpfgas</td></tr>
+<tr><td>Pack</td><td>Ice Dungeon</td><td class="zahl">31.3, 33.7</td><td>schwer, sehr kalt</td></tr>
+<tr><td>Strong</td><td>Wyvern-Höhle</td><td class="zahl">69.1, 42.2</td><td>schwer, voller Wyvern</td></tr>
+<tr><td>Skylord, Clever, Massive, Devious</td><td>Life's Labyrinth</td><td class="zahl">51.6, 77.7</td><td>lang, ohne Reittier</td></tr>
+<tr><td>Devourer</td><td>Sunken Ships</td><td class="zahl">47.1, 2.5</td><td>schwer, Tiefsee</td></tr>
+</tbody></table></div></div></details>
+<details><summary>Dino Balls</summary><div><p>Mod Dino Depot: Ihr fangt einen eigenen Dino in einen Ball, tragt ihn mit und werft ihn wieder aus. Kurz nach einem Treffer geht das Einfangen eventuell nicht. Das Depot Terminal lagert Bälle und kann Eier ausbrüten und Babys einsammeln.</p><p><strong>Den Mod nie entfernen:</strong> Dinos in Bällen wären weg.</p></div></details>
+<details><summary>Zähmen</summary><div><ul>
 <li><strong>Betäuben:</strong> Betäubungspfeile, dann Futter ins Inventar legen. Sinkt die Betäubung, Narkosemittel geben. Schaden im Schlaf macht das Ergebnis schlechter.</li>
 <li><strong>Füttern:</strong> Futter auf den letzten Platz der Schnellleiste, hingehen, füttern, warten.</li>
-<li><strong>Ei stehlen:</strong> bei Wyvern. Ei bei 80 bis 90 °C ausbrüten, das Baby trinkt nur Wyvern Milk oder Bison-Milch.</li>
-<li>Wilde Dinos gehen bei euch bis Level 150. Für Kampf und Zucht lohnt sich 120 aufwärts, für Farm-Dinos reicht fast alles.</li>
-</ul>
-<h2>Kibble</h2>
-<p>Das beste Zähmfutter, gekocht aus Eiern. Von schwach nach stark: Basic, Simple, Regular, Superior, Exceptional, Extraordinary. Höhere Stufen gehen auch bei Dinos, die eine niedrigere mögen. Mit 8-fachem Zähmtempo kommt ihr lange ohne aus: Mejobeeren für Pflanzenfresser, rohes Hammelfleisch oder Filet für Fleischfresser.</p>
-<h2>Engramme</h2>
-<p>Baupläne, die ihr mit Punkten freischaltet. Ihr bekommt nicht genug Punkte für alles, also teilt auf: Einer lernt Sättel, der andere Strukturen und Waffen. Benutzen könnt ihr beide alles.</p>
-<h2>XP teilen</h2>
-<p>Bekommt einer XP, kriegt der andere im Umkreis von 100 m die Hälfte dazu. Der Erste verliert dabei nichts.</p>
-<h2>Beutekisten vom Himmel</h2>
-<p>Farbe zeigt die Qualität, von schlecht nach gut: Weiß, Grün, Blau, Violett, Gelb, Rot. Eure Server-Beute ist 4-fach verbessert, Kisten lohnen sich also besonders.</p>
-<h2>Zucht und Prägen</h2>
-<p>Zwei gute Eltern, das Baby erbt je Wert von einem der beiden. Kuscheln (Prägen) macht es stärker. Bei euch schlüpfen Eier 25-mal und wachsen Babys 163-mal so schnell. Futter vorher bereitlegen, nach grob einer halben Stunde ist ein Rex groß.</p>
-<h2>Element und Tek</h2>
-<p>Element bekommt ihr vom Boss. Damit baut und betreibt ihr Tek, die Endstufe der Technik. Für alles andere braucht ihr es nicht.</p>
-<h2>Koordinaten</h2>
-<p>Erste Zahl ist die Breite: größer heißt weiter südlich. Zweite Zahl ist die Länge: größer heißt weiter östlich. Ein Grad sind auf Ragnarok etwa 130 m.</p>
-<h2>Quellen</h2>
-<p>Karte und Spawns: <a href="https://www.cynickalsoftware.com/asa-spawn-map-ragnarok.html">CyNickal Software</a>. Rohstoffe, Höhlen, Boss-Tribute: <a href="https://gamesomg.com/ark-survival-ascended-ragnarok-map/">GamesOMG</a>. Zähmen und Sattel-Level: <a href="https://bloxodes.com/wiki/ark-survival-ascended/creatures">Bloxodes</a>, <a href="https://guildorder.com/games/ark/saddles">GuildOrder</a>, <a href="https://ark.wiki.gg/wiki/Rhyniognatha_Saddle">ARK Wiki</a>. Boss: <a href="https://arkcommands.com/bosses/nunatak">ARK Commands</a>.</p>
-<p class="mut">Inoffizielle Fanseite, Stand 30.12.2026. Nutzen, Stärke und „ab wann“ sind Einschätzungen.</p>
+<li><strong>Ei stehlen:</strong> bei Wyvern. Bei 80 bis 90 °C ausbrüten, das Baby trinkt nur Wyvern Milk oder Bison-Milch.</li>
+<li>Wilde Dinos gehen bei euch bis Level 150. Für Kampf und Zucht lohnt sich 120 aufwärts, zum Farmen reicht fast alles.</li></ul></div></details>
+<details><summary>Kibble</summary><div><p>Das beste Zähmfutter, gekocht aus Eiern. Von schwach nach stark: Basic, Simple, Regular, Superior, Exceptional, Extraordinary. Höhere Stufen gehen auch bei Dinos, die eine niedrigere mögen.</p><p>Mit eurem 8-fachen Zähmtempo kommt ihr lange ohne aus: Mejobeeren für Pflanzenfresser, rohes Hammelfleisch oder Filet für Fleischfresser.</p></div></details>
+<details><summary>Engramme</summary><div><p>Baupläne, die ihr mit Punkten freischaltet. Für alles reichen die Punkte nicht, also teilt auf: Einer lernt Sättel, der andere Strukturen und Waffen. Benutzen könnt ihr beide alles.</p></div></details>
+<details><summary>XP teilen</summary><div><p>Bekommt einer XP, kriegt der andere im Umkreis von 100 m die Hälfte dazu. Der Erste verliert dabei nichts.</p></div></details>
+<details><summary>Beutekisten</summary><div><p>Von schlecht nach gut: Weiß, Grün, Blau, Violett, Gelb, Rot. Eure Server-Beute ist 4-fach verbessert, Kisten lohnen sich also besonders.</p></div></details>
+<details><summary>Zucht und Prägen</summary><div><p>Zwei gute Eltern, das Baby erbt je Wert von einem der beiden. Kuscheln (Prägen) macht es stärker. Bei euch schlüpfen Eier 25-mal und wachsen Babys 163-mal so schnell. Futter vorher bereitlegen, nach grob einer halben Stunde ist ein Rex groß.</p></div></details>
+<details><summary>Element und Tek</summary><div><p>Element bekommt ihr vom Boss. Damit baut und betreibt ihr Tek, die Endstufe der Technik. Für alles andere braucht ihr es nicht.</p></div></details>
+<details><summary>Koordinaten</summary><div><p>Erste Zahl ist die Breite: größer heißt weiter südlich. Zweite Zahl ist die Länge: größer heißt weiter östlich. Ein Grad sind auf Ragnarok etwa 130 m.</p></div></details>
+</div>
+<div class="quellen rand"><h3>Quellen</h3>
+<p>Kartenbild, Rohstoffe, Höhlen, Boss-Tribute: <a href="https://gamesomg.com/ark-survival-ascended-ragnarok-map/">GamesOMG</a>. Spawns: <a href="https://www.cynickalsoftware.com/asa-spawn-map-ragnarok.html">CyNickal Software</a>. Dino- und Bossbilder, Zähmen: <a href="https://bloxodes.com/wiki/ark-survival-ascended/creatures">Bloxodes</a>. Sattel-Level: <a href="https://guildorder.com/games/ark/saddles">GuildOrder</a>, <a href="https://ark.wiki.gg/wiki/Rhyniognatha_Saddle">ARK Wiki</a>. Boss: <a href="https://arkcommands.com/bosses/nunatak">ARK Commands</a>.</p>
+<p>Inoffizielle Fanseite, Stand 30.12.2026. ARK und seine Bilder gehören den jeweiligen Rechteinhabern. Nutzen, Größe der Köpfe und „sinnvoll ab“ sind Einschätzungen für zwei Spieler ohne PvP.</p></div>
 </section>
 </main>
 
-<aside id="map" aria-label="Karte">
-<header><h2 id="titel" tabindex="-1">Karte</h2><button class="x" type="button">Schließen</button></header>
-<div id="spots"></div>
-<p id="laedt" class="mut" role="status" hidden>Karte lädt …</p>
-<iframe id="karte" title="Interaktive Ragnarok-Karte von CyNickal Software" sandbox="allow-scripts allow-same-origin"></iframe>
-<footer>Karte: CyNickal Software. <a id="gross" target="_blank" rel="noopener">Groß öffnen</a></footer>
-</aside>
-
+<dialog id="blatt" aria-labelledby="blattname"></dialog>
+<dialog id="karte" aria-labelledby="kartentitel">
+<aside><h2 id="kartentitel"></h2><p id="hinweis"></p><ol id="orte"></ol>
+<div class="schalter"><button type="button" data-ebene="artefakte">Artefakte</button><button type="button" data-ebene="obelisken">Obelisken</button></div></aside>
+<div class="feld"><canvas tabindex="0" aria-label="Karte von Ragnarok. Pfeiltasten bewegen, Plus und Minus zoomen. Die Fundorte stehen auch in der Liste."></canvas>
+<button type="button" class="knopf schliessen" data-zu>Schließen</button>
+<div class="zoom"><button type="button" data-zoom="1.6" aria-label="Näher">+</button><button type="button" data-zoom=".625" aria-label="Weiter weg">–</button></div></div>
+</dialog>
 <script src="data.js"></script>
-<script>
-const $=s=>document.querySelector(s),D=Object.fromEntries(DINOS.map(d=>[d.n,d]));
-const dino=n=>{if(!D[n])throw Error("Unbekannter Dino: "+n);return `<button class="m" data-c="${n}">${n}</button>`};
-const pow=r=>`<span class="pow" role="img" aria-label="Stärke ${r} von 5">${[1,2,3,4,5].map(i=>`<i class="${i<=r?"f":""}"></i>`).join("")}</span>`;
-
-// Name, Englisch, Karten-Ressource ("" = Karte zeigt die Dinos), Dinos (bester zuerst), Tipp
-const RES={
-"Grundstoffe":[
-["Stein","Stone","","Doedicurus|Ankylosaurus","Liegt überall, darum zeigt die Karte den Doedicurus. Von Hand: Metallaxt."],
-["Feuerstein","Flint","","Ankylosaurus","Kommt aus denselben Felsen wie Stein. Von Hand: Metallspitzhacke."],
-["Holz","Wood","","Castoroides|Therizinosaur|Mammoth|Thorny Dragon","Jetzt: Mammoth (Sattel 31). Castoroides erst ab 61. Von Hand: Metallaxt."],
-["Stroh","Thatch","","Brontosaurus|Megaloceros|Stegosaurus|Therizinosaur","Von Hand: Metallspitzhacke an Bäumen, reicht am Anfang locker."],
-["Fasern","Fiber","","Therizinosaur|Moschops|Gigantopithecus","Von Hand: Metallsichel (Metal Sickle, Level 30), sehr stark."],
-["Beeren","Berries","","Brontosaurus|Stegosaurus|Triceratops","Euer Triceratops reicht. Narkosebeeren aufheben!"],
-["Leder","Hide","","Sabertooth|Direwolf|Therizinosaur","Große Dinos töten und mit dem Sabertooth ernten. Von Hand: Metallaxt."],
-["Fleisch und Filet","Raw Meat, Prime","","Carcharodontosaurus|Giganotosaurus|Rex|Spino","Filet gibt es von großen Dinos und verdirbt schnell. Hammelfleisch kommt vom Ovis."]],
-"Für Metall, Strom und Flak":[
-["Metall","Metal","Metal","Ankylosaurus|Dunkleosteus|Mantis","Ankylosaurus im Ball, Argentavis zum Tragen. Goldglänzende Felsen sind Rich Metal und geben mehr."],
-["Reiches Metall","Rich Metal","RichMetal","Ankylosaurus","Hält mehr aus und gibt deutlich mehr."],
-["Kristall","Crystal","Crystal","Ankylosaurus|Mantis","Der nächste Punkt ist die einfache Höhle Skellet Canyon. Breite um 20 bis 21, nicht um 18: Dort liegt der Jungle Dungeon."],
-["Obsidian","Obsidian","Obsidian","Ankylosaurus|Mantis","Für Polymer. Kleine Mengen in den Höhlen nahe der Bucht, große am Vulkan."],
-["Zement","Cementing Paste","BeaverDam","Beelzebufo|Achatina","Am schnellsten: Biberdämme plündern und <b>ganz leeren</b>, sonst wächst keiner nach. Biber werden dabei böse. Sonst im Mörser aus Chitin und Stein."],
-["Chitin und Keratin","Chitin, Keratin","","Megatherium|Sabertooth","Insekten (Araneo, Scorpion, Ameisen) und gepanzerte Dinos."],
-["Silizium-Perlen","Silica Pearls","Pearls","Anglerfish|Otter","Für Elektronik. Der erste Punkt liegt direkt an Viking Bay unter der Erde, Eingang unter Wasser."],
-["Öl","Oil","Oil","Dunkleosteus|Dung Beetle|Basilosaurus","Bequem: Dung Beetles in der Basis. Auf Dauer: Ölpumpe auf eine Ölquelle."],
-["Ölquelle","Oil Vein","OilVein","","Hier kommt eine Ölpumpe drauf. Die nächsten liegen im Schnee, warm anziehen."],
-["Organisches Polymer","Organic Polymer","Organic_Poly","Pelagornis|Kairuku|Sabertooth|Dire Bear","Ersetzt Polymer, verdirbt aber. Kairuku mit einem Knüppel schlagen."],
-["Pelz","Pelt","","Mammoth|Direwolf|Ovis|Megaloceros","Für Pelzkleidung. Felltiere töten und mit Metallaxt oder Sabertooth ernten."]],
-"Später und Spezielles":[
-["Schwarze Perlen","Black Pearls","Black_Pearl","Eurypterid|Tusoteuthis|Otter","Wenige direkt in Viking Bay unter Wasser. Mehr in der Tiefsee."],
-["Honig","Giant Bee Honey","Beehive","Dire Bear","Nur mit dem Dire Bear ernten, der zerstört den Stock nicht."],
-["Schwefel","Sulfur","Sulfur","Ankylosaurus|Mantis","Nahe Wyvern-Gebiet, vorsichtig sein."],
-["Salz","Raw Salt","Salt","Ankylosaurus|Mantis","Mit Schwefel wird daraus Konservierungssalz."],
-["Seltene Blumen","Rare Flowers","RareFlower","Therizinosaur|Moschops","Von Hand essen lockt aggressive Dinos an."],
-["Seltene Pilze","Rare Mushrooms","RareMushroom","Therizinosaur|Mammoth","Fast nur in Höhlen. Die großen Vorkommen liegen bei den Carnivorous Caverns, das ist ein Artefakt-Dungeon."],
-["Baumsaft","Sap","Sap","Archaeopteryx","Tree Sap Tap an einen großen Baum bauen."],
-["Seide","Silk","Silk","Lymantria","Für Wüstenkleidung."],
-["Kaktussaft","Cactus Sap","CactusSap","","Wüste. Von Hand."],
-["Lehm","Clay","Clay","Doedicurus","Für Lehmbauten in der Wüste."],
-["Holzkohle","Charcoal","Charcoal","","Einfacher: Holz im Schmelzofen verbrennen."],
-["Gemüse","Wild Crops","WildCrops","","Rockarrot und Co. wachsen wild, gutes Zähmfutter und Samen fürs Beet."],
-["Plant Species X","Plant Species X","PlantX","","Samen für die Geschützpflanze."],
-["Blaue Gems","Blue Gems","Blue_Gem","Ankylosaurus","Kaltes Gebiet."],
-["Wasserquelle","Water Vein","WaterVein","","Hier kommt ein Brunnen drauf."]]};
-$("#ressourcen").innerHTML=Object.entries(RES).map(([g,l])=>`<h2>${g}</h2>`+l.map(([n,e,r,c,t])=>`<div class="res"><div><button class="m" ${r?`data-r="${r}"`:`data-c="${c.split("|")[0]}"`} data-t="${n}">${n}</button><small>${e}</small></div><div><div class="who">${c?c.split("|").map(dino).join(""):"Kein Dino nötig"}</div><small>${t}</small></div></div>`).join("")).join("");
-
-// Level, Titel, Text
-const STEPS=[
-["24","Steinbasis mit Betten",`Etwa 8 × 8 Fundamente. Betten für beide, Schränke, Futtertrog, Dino-Gehege daneben. Der Standort steht unten.`],
-["20","Schmelzofen, Werkbank, Mörser",`Holz in den Schmelzofen, Metall dazu, Barren raus. Zwei bis drei Öfen sparen viel Warten.`],
-["34 bis 36",`Doedicurus und Ankylosaurus`,`${dino("Doedicurus")} für Stein, ${dino("Ankylosaurus")} für Metall. Ab hier geht alles schneller. Beide gibt es wenige hundert Meter von Viking Bay.`],
-["31",`Mammoth für Holz`,`${dino("Mammoth")} lebt im Schnee südlich von euch. Pelzkleidung oder Fackel mitnehmen.`],
-["35","Flinte und Munition",`Longneck Rifle mit einfacher Gewehrmunition (Simple Rifle Ammo). Ab Level 62 dazu Betäubungspfeile für die Flinte (Tranquilizer Dart), damit fallen große Dinos viel schneller. Bis dahin: Armbrust.`],
-["48 bis 49","Fabrikator und Strom",`Braucht Perlen, Kristall, Zement, Öl und Polymer. Ab dann geht moderne Technik.`],
-["56","Flak-Rüstung für beide",`Bester normaler Schutz, vor jeder Höhle Pflicht. Frisst Metall und Leder: erst Ankylosaurus, dann Flak. Für Schnee Pelz, für Wüste etwas Leichtes.`],
-["62 für den Sattel, zähmen geht schon jetzt","Argentavis",`${dino("Argentavis")} trägt alles und ist die fliegende Werkbank. Den ersten schon vor Level 62 zähmen, er kann bis dahin im Ball warten.`],
-["60","Kühlschrank und Klimaanlage",`Fleisch, Kibble und Narkosemittel halten länger. Klimaanlagen (61) brüten Eier aus.`],
-["45 bis 52","Höhlen-Dinos",`${dino("Baryonyx")} für Wasser-Höhlen, ${dino("Megatherium")} gegen Insekten. Dann der erste Dungeon.`],
-["55","Starke Schrotflinte",`Pump-Action Shotgun für Höhlen und alles, was nah kommt.`],
-["61 bis 69","Castoroides und Therizinosaur",`${dino("Castoroides")} für Holz, ${dino("Therizinosaur")} für fast alles Pflanzliche.`],
-["74","Rex-Zucht",`Zwei gute ${dino("Rex")} zähmen und züchten. Bei euren Raten dauert eine Generation keinen Abend.`],
-["80 bis 90","Industrieschmelze und Chemielabortisch",`Verarbeitet riesige Mengen auf einmal. Lohnt sich, sobald der Ankylosaurus läuft.`],
-["80 aufwärts","Erste Wyvern",`${dino("Lightning Wyvern")} für Schaden, ${dino("Fire Wyvern")} als Allrounder. Vorher Milch besorgen: ${dino("Bison")} oder Alpha-Wyvern.`]];
-$("#schritte").innerHTML=STEPS.map(([l,t,x],i)=>`<div class="step"><input type="checkbox" id="s${i}" data-k="${t}"><div><h3><label for="s${i}">${t}</label></h3><div class="lv">Level ${l}</div><p>${x}</p></div></div>`).join("");
-document.querySelectorAll(".step input").forEach(c=>{const k="ark2:"+c.dataset.k;c.checked=localStorage.getItem(k)==="1";c.onchange=()=>localStorage.setItem(k,c.checked?"1":"0")});
-
-$("#basen").innerHTML=[
-["Hauptbasis: Viking Bay","18.9, 33.6","An der Brücke am Vali Ridge. Wasser, Perlen und Farm-Dinos in der Nähe, eher ruhig.","Pearls|Oil|Metal"],
-["Außenposten 1: Metall und Zement","24.3, 41.3","Mein Favorit, 1,2 km entfernt: 62 Metall an der Oberfläche und gleich daneben (24.3, 42.8) sechs Biberdamm-Plätze.","Metal|BeaverDam"],
-["Außenposten 2: Öl","30.4, 36.8","Drei Ölquellen in der Nähe für Pumpen. Schnee, also Pelzkleidung.","OilVein"],
-["Außenposten 3: Vulkan","20.4, 64.6","Obsidian, Schwefel und Salz. Erst mit Argentavis, die Wyvern sind nicht weit.","Obsidian|Sulfur|Salt"],
-["Große Zweitbasis: Redwoods","39.9, 67.8","77 Metall auf einem Fleck. Schön, aber gefährlich: Thylacoleos fallen von Bäumen. Ab etwa Level 75.","Metal|RichMetal"],
-["Höhlenbasis: Pirate Cave","20.4, 24.0","Bebaubar mit rund 12 × 12 Fundamenten. Metall, Obsidian und schwarze Perlen direkt drin.","Metal|Obsidian|Black_Pearl"]
-].map(([n,k,w,r])=>`<tr><td><button class="m" data-r="${r}" data-t="${n}" data-k="${k}">${n}</button></td><td class="n">${k}</td><td>${w}</td></tr>`).join("");
-
-$("#tribut").innerHTML=[["Thylacoleo Hook-Claw",10,25,"Thylacoleo"],["Argentavis Talon",10,25,"Argentavis"],["Sauropod Vertebra",10,25,"Brontosaurus"],["Megalania Toxin",10,25,"Megalania"],["Titanoboa Venom",10,25,"Titanoboa"],["Tusoteuthis Tentacle",10,25,"Tusoteuthis"],["Basilosaurus Blubber",5,10,"Basilosaurus"],["Megalodon Tooth",10,25,"Megalodon"],["Sarcosuchus Skin",10,25,"Sarco"],["Spinosaurus Sail",10,25,"Spino"]]
-.map(([n,b,a,c])=>`<tr><td>${n}</td><td class="n">${b}</td><td class="n">${a}</td><td>${dino(c)}</td></tr>`).join("");
-
-const gruppen=[...new Set(DINOS.map(d=>d.g))];
-function liste(q){
-  const w=q.trim().toLowerCase(),f=DINOS.filter(d=>(d.n+d.s+d.u).toLowerCase().includes(w));
-  $("#treffer").textContent=w?f.length+" Treffer":"";
-  $("#dinoliste").innerHTML=gruppen.map(g=>{const l=f.filter(d=>d.g===g).sort((a,b)=>b.r-a.r);return l.length?`<h2>${g}</h2><div class="scroll"><table><thead><tr><th>Dino</th><th>Stärke</th><th>Sattel</th><th>Level</th><th>Wofür</th><th>Zähmen</th></tr></thead><tbody>${l.map(d=>`<tr><td>${dino(d.n)}${d.p?' <span class="paid">DLC</span>':""}</td><td>${pow(d.r)}</td><td data-l="Sattel">${d.s}</td><td class="n" data-l="Level">${d.l||"–"}</td><td>${d.u}</td><td data-l="Zähmen">${d.m}${/zähmbar/.test(d.m)||d.f==="-"?"":`<br><span class="mut">${d.f}</span>`}</td></tr>`).join("")}</tbody></table></div>`:""}).join("");
-}
-liste("");$("#suche").oninput=e=>liste(e.target.value);
-
-let zurueck;
-function karte(b,laut=true){
-  const {c,r,t,k}=b.dataset,einzel=c&&!c.includes("|"),d=einzel&&D[c];
-  const q=new URLSearchParams();if(c)q.set("creatures",c);if(r)q.set("resources",r);if(c==="Iceworm Male")q.set("caves","1");
-  const url="https://www.cynickalsoftware.com/asa-spawn-map-ragnarok.html"+(q.size?"?"+q:"");
-  $("#titel").textContent=t&&c&&t!==c?`${t}: ${c}`:t||c.replaceAll("|",", ");
-  const o=d?d.o:!k&&ORTE[r];
-  $("#spots").innerHTML=o?`<table><thead><tr><th>Breite, Länge</th><th>ab Viking Bay</th><th>${d?"Anteil am Spawn":"Vorkommen"}</th></tr></thead><tbody>${o.map(([a,l,km,v,x])=>`<tr><td class="n"><strong>${a.toFixed(1)}, ${l.toFixed(1)}</strong></td><td class="n">${String(km).replace(".",",")} km</td><td>${d?String(v).replace(".",",")+" %":v>1?v:"Stelle"}${x===1?", Höhle":x===2?", unter Wasser":""}</td></tr>`).join("")}</tbody></table>${d?'<p class="mut">Mitte des Gebiets, der Dino läuft irgendwo im Umkreis herum.</p>':""}`:k?`<p>Baut hier: <strong>${k}</strong></p>`:"";
-  $("#laedt").hidden=false;$("#karte").onload=()=>$("#laedt").hidden=true;
-  $("#karte").contentWindow.location.replace(url); // replace: kein Verlaufseintrag pro Klick
-  $("#gross").href=url;
-  document.querySelectorAll(".m.sel").forEach(e=>e.classList.remove("sel"));
-  if(laut){b.classList.add("sel");zurueck=b;$("#map").classList.add("open");$("#titel").focus({preventScroll:true})}
-}
-const zu=()=>{$("#map").classList.remove("open");zurueck?.focus()};
-document.addEventListener("click",e=>{const b=e.target.closest(".m");if(b)karte(b)});
-$("#map .x").onclick=zu;
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#map").classList.contains("open"))zu()});
-// Breiter Bildschirm: Karte ist immer sichtbar, also gleich etwas Nützliches zeigen
-if(matchMedia("(min-width:1150px)").matches)karte($('[data-c="Argentavis"]'),false);
-
-function seite(){
-  const el=document.getElementById(location.hash.slice(1))||$("#farmen"),s=el.closest("main>section")||$("#farmen");
-  document.querySelectorAll("main>section").forEach(x=>x.classList.toggle("on",x===s));
-  document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+s.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-  el===s?scrollTo(0,0):el.scrollIntoView();
-}
-addEventListener("hashchange",seite);seite();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
