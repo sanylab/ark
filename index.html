@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ragnarok ab Viking Bay: Progress-Guide</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef2f1;--card:#fff;--ink:#16262b;--mut:#51666c;--line:#c8d4d4;--acc:#a34a12;--sea:#d3e3e6;--ok:#1d6b4f}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1b20;--card:#17272d;--ink:#e4edec;--mut:#9db1b5;--line:#2d434a;--acc:#f0a35e;--sea:#1b3740;--ok:#6cc9a1}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 "Segoe UI",system-ui,sans-serif}
+header,main,footer{max-width:62rem;margin:auto;padding:0 1.1rem}
+header{padding-top:2.5rem}
+h1,h2,h3{font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,3.2rem);margin:0 0 .5rem}
+h2{font-size:1.7rem;margin:3rem 0 .6rem}
+h3{font-size:1.1rem;margin:1.3rem 0 .3rem}
+p,li{max-width:68ch}
+a{color:var(--acc)}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:1.2rem 0;padding:.7rem 0;border-block:1px solid var(--line)}
+.mut{color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;margin:1rem 0}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .7rem;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.3rem;margin:1.2rem 0}
+.stage h2{margin:0;font-size:1.45rem}
+.lvl{color:var(--acc);font-weight:700;margin:0 0 .15rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:0 2rem}
+ul{padding-left:1.2rem;margin:.3rem 0}
+.todo{list-style:none;padding:0}
+.todo label{display:flex;gap:.6rem;padding:.25rem 0;cursor:pointer}
+.todo input{width:1.15rem;height:1.15rem;flex:none;margin-top:.22rem;accent-color:var(--ok)}
+.todo input:checked+span{color:var(--mut);text-decoration:line-through}
+svg{width:100%;min-width:38rem;height:auto;background:var(--sea);border:1px solid var(--line);border-radius:8px;display:block}
+svg text{fill:var(--ink);font:13px "Segoe UI",sans-serif}
+svg .grid{stroke:var(--line)}svg .ax{fill:var(--mut);font-size:11px}
+svg circle{fill:var(--ink)}svg .home circle{fill:var(--acc)}svg .home text{font-weight:700}
+footer{padding-block:2.5rem;font-size:.92rem}
+</style>
+</head>
+<body>
+<header>
+<h1>Ragnarok ab Viking Bay</h1>
+<p>Euer Fahrplan für ARK: Survival Ascended, zu zweit, ab Level 55 und 35. Erst Basis, Dinos und Ausrüstung, der Boss kommt ganz am Schluss.</p>
+<nav>
+<a href="#aufholen">Aufholen</a><a href="#jetzt">Nächste Freischaltungen</a><a href="#karte">Karte</a><a href="#phasen">Phasen</a><a href="#bauen">Bauen</a><a href="#boss">Boss</a><a href="#quellen">Quellen</a>
+</nav>
+</header>
+<main>
+
+<section id="aufholen">
+<h2>Zusammen farmen, nur der Kumpel craftet?</h2>
+<div class="box">
+<p><strong>Ja, das klappt.</strong> Wer herstellt, bekommt die vollen Erfahrungspunkte. Stammesmitglieder im Umkreis von 100 m bekommen 50 % davon dazu.</p>
+<ul>
+<li>Farmt Holz, Stein, Stroh und Fasern zusammen und gebt alles dem Kumpel.</li>
+<li>Er stellt her, du bist dabei <strong>mehr als 100 m entfernt</strong>. Dann bekommt nur er Punkte und holt am schnellsten auf.</li>
+<li>Stehst du daneben, bekommt er trotzdem 100 % und du 50 %. Es geht ihm nichts verloren, der Abstand schrumpft nur langsamer.</li>
+<li>Umgekehrt hilft es ihm, beim Kämpfen und Sammeln in deiner Nähe zu sein: Dann bekommt er die 50 %.</li>
+<li>Er braucht das Engramm selbst: Holzfundament ab Level 11, Steinfundament ab Level 24. Beides hat er mit Level 35 erreicht.</li>
+<li>Sinnvolle Massenware: Steinfundamente und Steinwände für die Basis, dazu Narkosemittel und Zement, die ihr ohnehin ständig braucht.</li>
+</ul>
+</div>
+</section>
+
+<section id="jetzt">
+<h2>Was als Nächstes frei wird</h2>
+<div class="scroll"><table>
+<tr><th>Kumpel, ab 35</th><th>Du, ab 55</th></tr>
+<tr><td><strong>36</strong> Ankylo-Sattel</td><td><strong>56</strong> Flak-Rüstung</td></tr>
+<tr><td><strong>37</strong> Chitin-Rüstung, Sabertooth-Sattel</td><td><strong>60</strong> Kühlschrank</td></tr>
+<tr><td><strong>38</strong> Pteranodon-Sattel</td><td><strong>61</strong> Klimaanlage, Castoroides-Sattel</td></tr>
+<tr><td><strong>45</strong> Metallfundament, Dire-Bear-Sattel</td><td><strong>62</strong> Argentavis-Sattel, Betäubungspfeil fürs Gewehr</td></tr>
+<tr><td><strong>48</strong> Fabrikator, Polymer, Elektronik</td><td><strong>74</strong> Rex-Sattel</td></tr>
+</table></div>
+<p>Teilt euch die Engramme auf: Einer lernt Sättel, der andere Strukturen und Waffen. Einen fertigen Sattel kann jeder benutzen.</p>
+</section>
+
+<section id="karte">
+<h2>Rund um Viking Bay</h2>
+<p>Schema nach Koordinaten, keine echte Karte. Entfernungen sind Luftlinie ab der Brücke am Vali Ridge und ungefähr.</p>
+<div class="scroll"><svg id="map" viewBox="0 0 780 420" role="img" aria-label="Lage der Farmorte rund um Viking Bay, Details in der Tabelle darunter"></svg></div>
+<div class="scroll" style="margin-top:1rem"><table><thead><tr><th>Ort</th><th>Breite, Länge</th><th>Entfernung</th><th>Was es dort gibt</th></tr></thead><tbody id="orte"></tbody></table></div>
+<h3>Weiter weg</h3>
+<ul>
+<li><strong>Obsidian in Mengen:</strong> Vulkan, 25.1, 59.0</li>
+<li><strong>Metall in Mengen:</strong> Redwoods, 39.9, 67.8 (77 Vorkommen)</li>
+<li><strong>Zement aus Biberdämmen:</strong> 38, 75 und 62, 35</li>
+<li><strong>Öl zum Pumpen:</strong> Schneewald, zum Beispiel 32.4, 68.3</li>
+</ul>
+</section>
+
+<section id="phasen">
+<h2>Die Phasen</h2>
+<p>Die Level sind Richtwerte. Häkchen speichert der Browser nur auf diesem Gerät.</p>
+
+<article class="stage">
+<p class="lvl">Phase 1 · Level 35 bis 50</p>
+<h2>Steinbasis und Metall</h2>
+<div class="cols">
+<div><h3>Dinos</h3><ul>
+<li><strong>Triceratops</strong> (habt ihr): Beeren</li>
+<li><strong>Pteranodon</strong> (habt ihr): Erkunden. Einen zweiten für den Kumpel zähmen.</li>
+<li><strong>Ankylosaurus:</strong> Metall, Kristall, Obsidian. Wichtigster nächster Dino.</li>
+<li><strong>Doedicurus</strong> (Sattel 34): Stein</li>
+</ul></div>
+<div><h3>Basis</h3><ul>
+<li>Hauptbasis aus Stein, etwa 8 × 8 Fundamente (24 × 24 m), 2 Wände hoch</li>
+<li>Dino-Gehege daneben, etwa 10 × 10 Fundamente, mit Futtertrog</li>
+<li>In Wassernähe, mit freier Fläche zum Landen</li>
+</ul></div>
+</div>
+<h3>Abhaken</h3>
+<ul class="todo">
+<li>Holz und Stroh durch Stein ersetzen</li>
+<li>Schmelzofen, Werkbank, Mörser und Stößel, Räucherkammer</li>
+<li>Vorrat an Betäubungspfeilen und Narkosemittel</li>
+<li>Ankylosaurus und Doedicurus gezähmt</li>
+<li>Einfaches Bett für beide</li>
+<li>Kumpel über Level 45</li>
+</ul>
+</article>
+
+<article class="stage">
+<p class="lvl">Phase 2 · Level 50 bis 65</p>
+<h2>Strom, Flak und Argentavis</h2>
+<div class="cols">
+<div><h3>Dinos</h3><ul>
+<li><strong>Argentavis:</strong> euer Transporter. Trägt den Ankylosaurus zum Metall, der Sattel ist zugleich eine Werkbank. Zähmen könnt ihr ihn schon jetzt, reiten erst mit Sattel.</li>
+<li><strong>Dire Bear:</strong> Kämpfer für unterwegs und Honig</li>
+<li><strong>Castoroides:</strong> Holz</li>
+<li><strong>Megatherium</strong> (Sattel 52): stark gegen Insekten in Höhlen</li>
+</ul></div>
+<div><h3>Basis</h3><ul>
+<li>Hauptbasis auf etwa 12 × 12 Fundamente erweitern, eigener Raum für Technik</li>
+<li>Kleiner Außenposten im Bereich Maple Roost (19.2, 41.6): 3 × 3 mit Bett, Schmelzofen und Schrank</li>
+</ul></div>
+</div>
+<h3>Abhaken</h3>
+<ul class="todo">
+<li>Fabrikator und Stromgenerator laufen</li>
+<li>Silizium-Perlen in der Bucht geholt, erste Elektronik gebaut</li>
+<li>Flak-Rüstung für beide</li>
+<li>Flinte (Gewehr) mit Betäubungspfeilen</li>
+<li>Argentavis gezähmt und gesattelt</li>
+<li>Kühlschrank und Klimaanlagen für Eier</li>
+</ul>
+</article>
+
+<article class="stage">
+<p class="lvl">Phase 3 · Level 65 bis 80</p>
+<h2>Zucht und erste Höhlen</h2>
+<div class="cols">
+<div><h3>Dinos</h3><ul>
+<li><strong>Tyrannosaurus Rex</strong> (Sattel 74): zwei bis vier gute, möglichst Level 120 bis 150, dann züchten</li>
+<li><strong>Therizinosaurus</strong> (Sattel 69): Fasern, Holz und Kampf</li>
+<li><strong>Baryonyx</strong> (Sattel 49): Höhlen mit Wasser</li>
+<li><strong>Quetzal</strong> (Sattel 76): schwerer Lufttransport, kein Muss</li>
+</ul></div>
+<div><h3>Basis</h3><ul>
+<li>Zuchthalle neben der Basis: etwa 15 × 15 Fundamente, 4 bis 5 Wände hoch, Behemoth-Tor</li>
+<li>Technikraum und Tresor auf Metall umrüsten</li>
+</ul></div>
+</div>
+<h3>Abhaken</h3>
+<ul class="todo">
+<li>Rex-Paar gezähmt, erste Babys aufgezogen</li>
+<li>Artefakt des Jägers: Dschungelhöhle, 18.2, 28.4</li>
+<li>Artefakt der List und Artefakt des Immunen: Carnivorous Caverns, 17.7, 42.4 (für den Sumpfteil braucht ihr Atemgerät ab Level 81 oder Gasmaske ab 85, sonst später holen)</li>
+<li>Ersatzrüstung und Betten vor jeder Höhle vorbereitet</li>
+</ul>
+<p>Auf eurem Server geht Zucht schnell: Eier schlüpfen 25-mal und Babys wachsen 163-mal so schnell. Ein Rex ist grob in einer halben bis ganzen Stunde groß. Futter also vorher bereitlegen.</p>
+</article>
+
+<article class="stage">
+<p class="lvl">Phase 4 · Level 80 bis 95</p>
+<h2>Industrie und Wyvern</h2>
+<div class="cols">
+<div><h3>Dinos</h3><ul>
+<li><strong>Wyvern:</strong> nicht zähmbar, ihr stehlt ein Ei und zieht es auf. Feuer, Blitz und Gift nisten im Dragonmalte Trench (etwa 27, 70) und in der Wyvern-Höhle (69.1, 42.2). Eis: etwa 31, 67.</li>
+<li><strong>Yutyrannus</strong> (Sattel 80) und <strong>Daeodon</strong> (Sattel 59): Kampfbonus und Heilung für später</li>
+<li><strong>Basilosaurus</strong> (Sattel 60): Tiefsee</li>
+</ul></div>
+<div><h3>Basis</h3><ul>
+<li>Industriehalle, etwa 6 × 6 Fundamente, 4 Wände hoch</li>
+<li>Außenposten nahe Vulkan für Obsidian, bevor ihr Wyvern-Eier holt</li>
+</ul></div>
+</div>
+<h3>Abhaken</h3>
+<ul class="todo">
+<li>Industrieschmelze (80) und Chemielabortisch (90)</li>
+<li>Tauchausrüstung (81): Atemgerät, Tauchermaske, Taucherflossen</li>
+<li>Wyvern-Milch oder Bison-Milch besorgt, erst danach das Ei</li>
+<li>Erste Wyvern aufgezogen (Ei bei 80 bis 90 °C ausbrüten)</li>
+<li>Restliche Artefakte gesammelt</li>
+</ul>
+</article>
+</section>
+
+<section id="bauen">
+<h2>Bauen: wie groß, wie weit?</h2>
+<p>Ein Fundament ist 3 × 3 m groß.</p>
+<div class="scroll"><table>
+<tr><th>Abstand</th><th>Fundamente</th><th>Warum</th></tr>
+<tr><td class="n">bis 100 m</td><td class="n">etwa 33</td><td>So weit teilt ihr Erfahrungspunkte. Hauptbasis, Gehege und Zuchthalle passen gut in diesen Kreis.</td></tr>
+<tr><td class="n">etwas Abstand</td><td class="n">10 und mehr</td><td>Zu Metall und Kristall Platz lassen. Direkt an Gebäuden wächst nichts nach. Auf eurem Server ist dieser Bereich auf 40 % verkleinert, der Rest wächst rund 3-mal so schnell nach.</td></tr>
+<tr><td class="n">über 1 km</td><td class="n">eigener Posten</td><td>Lieber ein 3 × 3 Außenposten mit Bett und Schrank als eine zweite große Basis.</td></tr>
+</table></div>
+<h3>Mein Vorschlag</h3>
+<p>Bleibt in Viking Bay. An der Brücke am Vali Ridge (18.9, 33.6) habt ihr Wasser, Silizium-Perlen und Öl in der Nähe. Dazu ein Außenposten bei Maple Roost für Metall, Kristall und Obsidian. Eine baubare Alternative als Höhlenbasis ist die Pirate Cave (20.5, 24.0) mit rund 12 × 12 Fundamenten ebener Fläche.</p>
+</section>
+
+<section id="boss">
+<h2>Boss: später</h2>
+<div class="box">
+<p>In Survival Ascended heißt der Ragnarok-Boss <strong>Nunatak</strong>, ein riesiger Eis-Wyvern. Drache und Mantikor aus dem alten ARK gelten hier nicht mehr.</p>
+<div class="scroll"><table>
+<tr><th>Stufe</th><th>Mindestlevel</th><th>Wann sinnvoll</th></tr>
+<tr><td>Gamma (leicht)</td><td class="n">70</td><td>Beide etwa Level 85 bis 95, mit gezüchteten Rexen und guten Sätteln</td></tr>
+<tr><td>Beta (mittel)</td><td class="n">80</td><td>Wenn Gamma sicher klappt</td></tr>
+<tr><td>Alpha (schwer)</td><td class="n">90</td><td>Wenn Beta sicher klappt, mit mehreren Generationen Zucht</td></tr>
+</table></div>
+<ul>
+<li>Bis zu 20 Dinos, <strong>keine Flugdinos</strong>. Bewährte Gruppe: 18 Rexe, 1 Yutyrannus, 1 Daeodon.</li>
+<li>Gamma hat laut Guides 650.000 Leben.</li>
+<li>Ihr braucht je Kampf alle 10 Artefakte. Für Beta und Alpha kommen weitere Trophäen dazu. Dazu widersprechen sich die Guides, also vorher am Obelisken nachsehen.</li>
+</ul>
+</div>
+<h3>Wo die Artefakte liegen</h3>
+<div class="scroll"><table>
+<tr><th>Artefakt</th><th>Ort</th><th>Eingang</th><th>Schwierigkeit</th></tr>
+<tr><td>des Jägers</td><td>Jungle Dungeon</td><td class="n">18.2, 28.4</td><td>mittel</td></tr>
+<tr><td>der List, des Immunen</td><td>Carnivorous Caverns</td><td class="n">17.7, 42.4</td><td>mittel</td></tr>
+<tr><td>des Rudels</td><td>Ice Dungeon</td><td class="n">31.3, 33.7</td><td>schwer, Pelzkleidung nötig</td></tr>
+<tr><td>des Starken</td><td>Wyvern-Höhle</td><td class="n">69.1, 42.2</td><td>schwer, viele Wyvern</td></tr>
+<tr><td>des Himmelherren, des Schlauen, der Gewaltigen, des Hinterhältigen</td><td>Life's Labyrinth</td><td class="n">51.6, 77.7</td><td>sehr lang, ohne Reittier</td></tr>
+<tr><td>des Fressers</td><td>Sunken Ships</td><td class="n">47.1, 2.5</td><td>schwer, Tiefsee</td></tr>
+</table></div>
+</section>
+</main>
+
+<footer id="quellen">
+<h2>Quellen und Unsicheres</h2>
+<ul>
+<li>Koordinaten und Vorkommen: <a href="https://gamesomg.com/ark-survival-ascended-ragnarok-map/">GamesOMG Karte</a>, <a href="https://gamesomg.com/ark-survival-ascended-ragnarok-cave-locations/">GamesOMG Höhlen</a>, <a href="https://segmentnext.com/ark-survival-ascended/locations/bases/ragnarok">SegmentNext Basen</a>, <a href="https://segmentnext.com/ark-survival-evolved/ragnarok-resource-map">SegmentNext Ressourcen</a></li>
+<li>Geteilte Erfahrungspunkte: <a href="https://ark.wiki.gg/wiki/XP">ARK Wiki</a></li>
+<li>Wyvern: <a href="https://tharyon.com/en/wyvern-ark-taming/">Tharyon</a>, <a href="https://segmentnext.com/ark-survival-ascended/items/wyvern-eggs/ragnarok">SegmentNext</a></li>
+<li>Boss: <a href="https://ark.wiki.gg/wiki/Colossal_Ice_Wyvern">ARK Wiki</a>, <a href="https://arkcommands.com/bosses/nunatak">ARK Commands</a></li>
+<li>Engramm-Level: <a href="https://arkforum.de/ark-wiki/entry/392-engramm-%C3%BCbersicht-id-liste/">ARK Forum</a>. Die Liste stammt aus Survival Evolved, einzelne Level können in Ascended abweichen.</li>
+<li>Deutsche Itemnamen: <a href="https://bildnerverlag.com/ark-gegenstaende-uebersicht-aller-cheats/">Bildner Verlag</a>. Einzelne Namen können im Spiel anders lauten. Ortsnamen stehen auf Englisch.</li>
+<li>Phasen, Basisgrößen und Dino-Auswahl sind Empfehlungen, keine festen Spielwerte.</li>
+</ul>
+<p class="mut">Inoffizielle Fanseite, Stand 30.12.2026.</p>
+</footer>
+
+<script>
+// name, Breite, Länge, Inhalt, Textversatz in der Karte (y)
+const orte=[
+["Viking Bay, Brücke",18.9,33.6,"Vorschlag für die Hauptbasis",-10],
+["Perlenhöhle",21.6,33.4,"85 Silizium-Perlen (unter der Erde), dazu ein paar schwarze Perlen bei 22.1, 33.4",20],
+["Skellet Canyon Cave",20.7,29.4,"17 Kristall, 13 Metall, 8 Obsidian",-10],
+["Polymerhöhle",22.7,29.4,"32 organisches Polymer (unter der Erde)",20],
+["Kamaka Cave",23,30.8,"13 Metall, teils unter Wasser",20],
+["Pirate Cave",20.5,24,"43 Metall, 30 Obsidian, 18 schwarze Perlen, baubar",-10],
+["Forbidden Grotto",26.3,27,"32 Obsidian, 9 Metall",-10],
+["Maple Roost",19.2,41.6,"Metall am Hang. Unter der Erde sehr viel Metall, Kristall und Obsidian, dort ist es dunkel und gefährlich",-10],
+["Glacier Cave",30.5,32.5,"120 Kristall, 12 Öl. Sehr kalt, Pelzkleidung mitnehmen",-10],
+["Beaver Cave",32.5,44.6,"Biberhöhle, Einstieg von oben",-10]];
+const X=l=>(l-22)*30,Y=b=>(b-16)*22;
+let s="";
+for(let l=25;l<48;l+=5)s+=`<line class="grid" x1="${X(l)}" x2="${X(l)}" y2="420"/><text class="ax" x="${X(l)+4}" y="414">${l} Länge</text>`;
+for(let b=20;b<35;b+=5)s+=`<line class="grid" y1="${Y(b)}" y2="${Y(b)}" x2="780"/><text class="ax" x="776" text-anchor="end" y="${Y(b)-4}">${b} Breite</text>`;
+orte.forEach(([n,b,l,,d],i)=>s+=`<g class="${i?"":"home"}"><circle cx="${X(l)}" cy="${Y(b)}" r="${i?5:8}"/><text x="${X(l)}" y="${Y(b)+d}" text-anchor="${n=="Polymerhöhle"?"end":n=="Kamaka Cave"?"start":"middle"}">${n}</text></g>`);
+map.innerHTML=s;
+// 1 Grad ist auf Ragnarok rund 131 m
+document.getElementById("orte").innerHTML=orte.map(([n,b,l,t],i)=>`<tr><td>${n}</td><td class="n">${b.toFixed(1)}, ${l.toFixed(1)}</td><td class="n">${i?"ca. "+(Math.hypot(b-18.9,l-33.6)*.131).toFixed(1).replace(".",",")+" km":"Start"}</td><td>${t}</td></tr>`).join("");
+document.querySelectorAll(".todo li").forEach(li=>{
+  const k="ark:"+li.textContent,c=document.createElement("input"),w=document.createElement("label"),t=document.createElement("span");
+  c.type="checkbox";c.checked=localStorage.getItem(k)==="1";
+  c.onchange=()=>localStorage.setItem(k,c.checked?"1":"0");
+  t.textContent=li.textContent;w.append(c,t);li.replaceChildren(w);
+});
+</script>
+</body>
+</html>
